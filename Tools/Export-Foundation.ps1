@@ -86,6 +86,13 @@ Copy-Item -LiteralPath "$root/Tools/Foundation/Editor" -Destination "$pkg/Editor
 Copy-PackageFile "$root/Tools/Foundation/package.json" "$pkg/package.json"
 Copy-PackageFile "$root/document/UPM.md" "$pkg/README.md"
 Copy-PackageFile "$root/document/UPM.md" "$pkg/Documentation~/index.md"
+$guide = "$pkg/Documentation~/Guide"
+Copy-Item -LiteralPath "$root/Tools/Foundation/Guide" -Destination $guide -Recurse
+Copy-Item -LiteralPath "$root/document/skills" -Destination "$guide/skills" -Recurse
+$conventions = "$guide/skills/unity-conventions/SKILL.md"
+Edit-PackageFile $conventions '生成先は Assets/Game/Infrastructure/Input/GameInput.cs に固定する。' 'UPM 版の GameInput は同梱済み。サンプルで再生成しない。'
+Edit-PackageFile $conventions 'Assets/InputSystem_Actions.inputactions' 'サンプルの Foundation.inputactions'
+Edit-PackageFile $conventions '(?m)^- 実装例は \[InputHub\].*$' '- パッケージ内の Runtime/Infrastructure/Input/InputHub.cs と Runtime/Presenter/Scene/ScenePresenter.cs を参照する。'
 foreach ($file in Get-ChildItem "$root/Assets/Plugins/NuGet" -File) {
     if ($file.Name -match '^(R3[.-]|Microsoft[.-]|System\.)') {
         Copy-PackageFile $file.FullName "$r3/Runtime/$($file.Name)"

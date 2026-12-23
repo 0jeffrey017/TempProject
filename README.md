@@ -61,6 +61,12 @@ Unity の **Window → Package Manager** で左上の **＋** から追加しま
 
 コンパイル後に **Tools → Game Foundation** が表示されます。基盤のみならここまでです。手順2と3は **Install package from tarball** で対応する `.tgz` を選んでも導入できます。[依存関係・サンプル・更新と削除](./document/UPM.md)を参照してください。
 
+## 導入後にチームや AI と使う
+
+Unity で **Tools → Game Foundation → Getting Started** を開くと、開発ガイドの閲覧、AI への依頼文のコピー、規約の書き出しができます。チームで共有するときは、書き出した `document/GameFoundation/` をソース管理に含めます。必要に応じて、既存の `AGENTS.md` にガイドへの案内を追加できます。
+
+[開発ガイド](./UPM/com.jeffrey.game.foundation/Documentation~/Guide/README.md) · [AI 向け実装規約](./UPM/com.jeffrey.game.foundation/Documentation~/Guide/AI.md)
+
 ## インストールされる機能
 
 | 分野 | 主な機能 |

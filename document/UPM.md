@@ -68,7 +68,20 @@ https://github.com/0jeffrey017/TempProject.git?path=/UPM/com.jeffrey.game.founda
 
 **サービスだけ使う場合はここで完了です。** 利用側の asmdef で必要なアセンブリを参照します。たとえば TickManager は Game.Core、UIService は Game.View にあります。インストールだけでシーンの起動や入力の初期化は行いません。
 
-## 4. サンプルを動かす場合
+## 4. 開発者と AI に使い方を共有する
+
+**Tools → Game Foundation → Getting Started** を開きます。サンプルは不要です。インストールだけで導入先の文書や AI 設定が書き換わることはありません。
+
+| 操作 | 結果 |
+| --- | --- |
+| 開発ガイドを開く | パッケージ内の利用例、各サービスの使い方、実装規約を参照できます |
+| AI への依頼文をコピー | チャットに貼り付け、作りたい機能と完了条件を追記します |
+| 資料だけを書き出す | プロジェクトの `document/GameFoundation/` にガイド、AI 向け規約、Unity・OOP の規約をコピーします |
+| 資料を書き出して AGENTS.md に案内を追加 | 上記に加え、ルートの AGENTS.md にガイドを先に読む案内を追加します。既存の指示を保持し、同じ案内の重複を防ぎます |
+
+チームで使う場合は書き出した資料と、追加した場合は AGENTS.md をコミットします。AGENTS.md に対応しない AI には `document/GameFoundation/README.md` を直接指定してください。パッケージ更新時に既存の資料と差があれば上書きせず停止します。最新のガイドを開いて差分を確認してください。
+
+## 5. サンプルを動かす場合
 
 URP 17 のプロジェクトで Input System を有効にします。TMP の標準フォントがない場合は **Window → TextMeshPro → Import TMP Essential Resources** を実行します。
 
