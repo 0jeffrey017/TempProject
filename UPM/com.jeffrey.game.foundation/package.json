@@ -1,0 +1,21 @@
+{
+  "name": "com.jeffrey.game.foundation",
+  "version": "1.0.0",
+  "displayName": "Game Foundation",
+  "description": "Shared game services, scene lifecycle, UI and presenters. Install UniTask, LitMotion and R3 first.",
+  "unity": "6000.3",
+  "dependencies": {
+    "com.unity.inputsystem": "1.18.0",
+    "com.unity.ugui": "2.0.0",
+    "com.unity.addressables": "5.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Game Flow",
+      "description": "Boot, Title, settings, MainGame and Result. Requires URP 17 and TMP Essentials.",
+      "path": "Samples~/GameFlow"
+    }
+  ]
+}

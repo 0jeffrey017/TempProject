@@ -1,0 +1,8 @@
+{
+    "name": "Game.Infrastructure",
+    "rootNamespace": "Game.Infrastructure",
+    "references": [
+        "Game.Core", "Unity.InputSystem", "UnityEngine.UI",
+        "UniTask", "UniTask.Addressables", "Unity.Addressables", "Unity.ResourceManager", "LitMotion"
+    ]
+}

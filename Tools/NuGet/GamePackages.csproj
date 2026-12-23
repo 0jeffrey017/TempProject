@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="R3" Version="1.3.1" />
+    <PackageReference Include="ZLinq" Version="1.6.1" />
+    <PackageReference Include="ZString" Version="2.6.0" />
+  </ItemGroup>
+  <Target Name="SyncUnity" DependsOnTargets="Build">
+    <Copy SourceFiles="@(ReferenceCopyLocalPaths)" DestinationFolder="$(MSBuildThisFileDirectory)../../Assets/Plugins/NuGet" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

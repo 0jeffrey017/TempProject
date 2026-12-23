@@ -1,0 +1,14 @@
+{
+  "references": [
+    "Game.Core",
+    "Game.View",
+    "Game.Presenter",
+    "Game.Infrastructure",
+    "Game.Bootstrap",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI",
+    "Unity.InputSystem",
+    "UniTask"
+  ],
+  "name": "Foundation.Demo"
+}

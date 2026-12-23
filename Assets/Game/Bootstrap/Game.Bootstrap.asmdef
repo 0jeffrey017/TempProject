@@ -1,0 +1,7 @@
+{
+    "name": "Game.Bootstrap",
+    "references": [
+        "Game.Core", "Game.Infrastructure", "Game.Presenter", "Game.View",
+        "UnityEngine.UI", "Unity.InputSystem", "UniTask"
+    ]
+}

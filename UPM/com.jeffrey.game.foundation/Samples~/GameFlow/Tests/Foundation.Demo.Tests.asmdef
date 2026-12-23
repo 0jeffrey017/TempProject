@@ -1,0 +1,20 @@
+{
+  "name": "Foundation.Demo.Tests",
+  "references": [
+    "Game.Core",
+    "Game.Infrastructure",
+    "Game.Presenter",
+    "Game.View",
+    "Game.Bootstrap",
+    "UnityEngine.UI",
+    "Unity.InputSystem",
+    "UniTask",
+    "Foundation.Demo"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
