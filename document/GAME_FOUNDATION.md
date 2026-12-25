@@ -1,5 +1,7 @@
 # Unity ゲーム基盤
 
+このリポジトリは GitHub の Template Repository 用の Unity プロジェクトです。ゲームごとに [初期化](../TEMPLATE.md) し、基盤とサンプルのソースを Assets/Game 以下で管理します。起動、シーン、テスト、AI 向け資料は最初から含まれています。
+
 Unity 6000.3.8f1 では Editor でもビルドでも Boot から起動する。
 Editor で Title、MainGame、Result を編集中に再生すると、Boot で初期化後にその画面を開く。
 Boot や登録外のシーンからの再生、およびビルドでは Title へ進む。
@@ -13,6 +15,8 @@ Boot や登録外のシーンからの再生、およびビルドでは Title �
 MainGame ではゲーム内時間を計測する。FINISH では SceneContext.Result(new ResultData(timer.Seconds))
 で次の Result にだけ時間を渡し、直近の記録も保存する。Result を直接再生した場合だけ保存済みの記録を読む。
 記録がない場合は NO RECORD を表示する。
+
+サンプルの目標時間と許容範囲は [TimingRule](../Assets/Game/Core/MainGame/TimingRule.cs) で管理します。秒数を小数第2位に丸めてから、5秒との差が0.50秒以内なら CLEAR、早ければ EARLY、遅ければ LATE を表示します。変更時は [判定テスト](../Assets/Game/Test/Foundation/TimingRuleTests.cs) も確認します。
 
 ## 機能別フォルダー構成
 

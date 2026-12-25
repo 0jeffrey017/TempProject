@@ -1,9 +1,0 @@
-{
-    "name": "Game.Presenter",
-    "rootNamespace": "Game.Presenter",
-    "references": [
-        "Game.Core",
-        "Game.View",
-        "UniTask"
-    ]
-}

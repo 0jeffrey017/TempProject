@@ -1,30 +1,47 @@
-# Unity ゲーム基盤テンプレート
+# テンプレートの初期化と管理
 
-Unity **6000.3.8f1** 用。Windows、PowerShell 7（pwsh）、Git、初回のネット接続が必要です。ZIP を展開し、`New-Game.ps1` があるフォルダーで PowerShell 7 を開いて実行します。
+## クローンしたリポジトリで初期化する
+
+GitHub の **Use this template** で作ったリポジトリをクローンし、Unity を閉じた状態でルートから実行します。動作確認環境は Windows と PowerShell 7 です。
 
 ```powershell
-.\New-Game.ps1 -Name MoonQuest -Company MyStudio
+.\New-Game.ps1 -InPlace -Name MoonQuest -Company MyStudio
 ```
 
-同じ親フォルダーに `MoonQuest` ができます。Unity Hub で作成先のフォルダーを追加し、初回のインポートが終わったら `Assets/Game/Scenes/Boot.unity` を開いて再生します。
+`-InPlace` は現在のプロジェクトの `ProjectSettings/ProjectSettings.asset` を更新します。フォルダー名、Git 履歴、リモート、シーンやアセットの GUID は維持します。テンプレート原本では実行しないでください。
 
-## 含まれるもの
+| 項目 | 初期化後の例 |
+| --- | --- |
+| Product Name / Company Name | MoonQuest / MyStudio |
+| Standalone の識別子 | `com.mystudio.moonquest` |
+| 製品 GUID | ゲーム単位で新規発行 |
+| Unity Cloud | 元のプロジェクト・組織への紐付けなし |
+| 初期シーン | `Assets/Game/Scenes/Boot.unity` |
 
-- URP 2D、Input System、Addressables、uGUI、UniTask、LitMotion、UnityHFSM、NuGetForUnity のパッケージ設定
-- R3、ZLinq、ZString と依存 DLL、テスト用 BGM・SE、AudioMixer
-- 5つの実行用アセンブリと Editor 用の Game.Test、4シーン、設定画面、開発規約
+名前は英字で始まる半角英数字50文字以内です。会社名を省略すると `DefaultCompany` になります。セーブ先が重複しないよう、ゲームごとに異なる製品名を使います。
 
-基盤と R3 は含まれています。Game Foundation の `.tgz` を重ねてインストールするとアセンブリが重複します。
+初期化した設定をコミットして共有します。初期化済みの製品 GUID を検出した場合は再実行を中止します。チームの参加者はそのまま Unity Hub で開いてください。
 
-## 生成先と初期設定
+## ローカルに独立したコピーを作る
 
-- 名前は英字で始まる半角英数字で、50文字までです。`-Company` を省略すると `DefaultCompany` になります。保存先を分けるためゲームごとに異なる名前を使ってください。
-- 別の場所に作る場合は既存の親フォルダーを `-Parent "D:\Games"` で指定します。同名のフォルダーは上書きしません。
-- 生成時に製品 GUID を更新し、Standalone の識別子を `com.mystudio.moonquest` の形式に設定します。Unity Cloud の紐付けは引き継ぎません。
-- このスクリプトは実行元の現在の Assets、Packages、ProjectSettings を複製します。次のゲームも元のテンプレートから作成してください。Git 履歴、Library、UserSettings は含みません。
+GitHub を使わず、手元で別のゲームを作るときのコマンドです。
 
-## 動作確認と差し替え
+```powershell
+.\New-Game.ps1 -Name MoonQuest -Company MyStudio -Parent "D:\Games"
+```
 
-Title で設定を開閉してから MainGame に進み、5秒を目安に終了ボタンを押すと Result に結果が出ます。再度決定すると Title に戻ります。サンプルの判定は [TimingRule](Assets/Game/Core/MainGame/TimingRule.cs)、表示と進行は [Presenter](Assets/Game/Presenter/) と [View](Assets/Game/View/)、音源は [Data/Sound](Assets/Data/Sound/) から差し替えられます。
+既存の親フォルダーを指定します。省略時はテンプレートの隣に生成します。同名のフォルダーは上書きしません。実行元の Assets、Packages、ProjectSettings、規約、NuGet 復元ツールをコピーします。Git 履歴、Library、UserSettings はコピーしません。生成先で初期化も完了します。
 
-Bootstrap と View は別々のルートに置きます。詳細は [開発規約](document/README.md) と [基盤仕様書](document/GAME_FOUNDATION.md) を参照してください。
+## 初回の確認
+
+1. Unity Hub で生成先を開き、Console にコンパイルエラーがないことを確認します。Git 依存の取得に失敗したら Git が実行できることとネット接続を確認します。
+2. Boot から再生し、Title の設定画面を開閉します。MainGame で一時停止と再開を試し、Result から Title に戻ります。
+3. Test Runner の EditMode で Game.Test を実行します。
+4. ゲーム用に README と仕様書を更新します。起動や画面の規約は [開発ガイド](document/README.md) を参照してください。
+
+## テンプレート管理者向け
+
+- 最新の配布内容をデフォルトブランチに反映した後、GitHub の **Settings → General → Template repository** を有効にします。管理権限が必要です。[GitHub の設定手順](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository)
+- GitHub のテンプレートには Git LFS のファイルを含められません。音源、DLL、フォント、画像は通常の Git バイナリとして管理します。公開前に `git lfs ls-files HEAD` で対象が残っていないことを確認します。
+- 原本の製品 GUID は初期化の判定に使用します。変更するときは [New-Game.ps1](New-Game.ps1) の判定も合わせて更新してください。個別ゲームの Cloud 設定や IDE の個人設定を原本に含めないでください。
+- 基盤を変更したら [基盤仕様書](document/GAME_FOUNDATION.md) とテストを更新します。作成済みのゲームに変更は自動配信されません。必要な修正だけを各ゲームに取り込みます。

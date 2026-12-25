@@ -1,9 +1,0 @@
-{
-    "name": "Game.Test",
-    "references": [
-        "Game.Core", "Game.Infrastructure", "Game.Presenter", "Game.View",
-        "Game.Bootstrap", "UnityEngine.UI", "Unity.InputSystem", "UniTask"
-    ],
-    "includePlatforms": ["Editor"],
-    "optionalUnityReferences": ["TestAssemblies"]
-}

@@ -28,9 +28,13 @@
 - フィールド・引数・ローカル変数には、クラスや基底クラスの既存メンバーと同じ名前を使わない。`name` や `action` は避け、`sceneName` や `confirmAction` のように用途を明示する。詳細は [命名規約](skills/oop-architect/SKILL.md#命名規約) を参照する。
 - 変更に応じて Game.Test の EditMode テスト、Boot 経由の Play モード、対象シーンの動作を確認する。実行できなかった確認は理由とともに報告する。
 
-## 参考資料
+## テンプレートから開発を始める
 
-[他プロジェクトの基盤調査記録](FOUNDATION_CANDIDATES.md) は実装前の比較資料。リンク先の一部は同じ親ディレクトリにある別プロジェクトを参照する。現行仕様はゲーム基盤仕様書で確認する。
+新しいリポジトリの作成者は [初期化手順](../TEMPLATE.md) に従い、Unity を開く前に一度だけ製品情報を設定する。初期化済みのリポジトリを取得したメンバーや AI は製品 GUID を再発行しない。
+
+ゲームと基盤の編集元は [Assets/Game](../Assets/Game/) にある。サンプルを含めてゲームごとに変更できる。外部依存は [Packages/manifest.json](../Packages/manifest.json) と [NuGet の復元定義](../Tools/NuGet/GamePackages.csproj) を確認する。Library や生成済みの入力クラスを直接編集しない。
+
+AI への依頼例　「document/README.md の順に規約を確認し、5秒チャレンジの目標を10秒に変更してください。案内文と結果判定に同じ値が使われ、境界値のテストが通ることを確認してください。」
 
 ## 規約の管理
 

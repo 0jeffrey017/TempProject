@@ -1,2 +1,0 @@
-# Keep the optional R3 assemblies available to Unity Git clients without an LFS filter.
-com.jeffrey.game.foundation.r3/Runtime/*.dll -text -filter -diff -merge
